@@ -1,0 +1,64 @@
+package stepDefinitions;
+
+import org.openqa.selenium.*;
+import org.openqa.selenium.firefox.*;
+import io.cucumber.java.en.*;
+
+public class RequestItemStepsDef {
+
+    WebDriver driver;
+
+    @Given("user is logged in and has a linked copied")
+    public void user_is_logged_in_and_has_a_linked_copied() {
+        System.setProperty("webdriver.gecko.driver", "C:\\Users\\ACER\\Desktop\\geckodriver-v0.36.0-win64\\geckodriver.exe");
+
+        FirefoxOptions options = new FirefoxOptions();
+        options.setBinary("C:\\Program Files\\Mozilla Firefox\\firefox.exe");
+
+        FirefoxProfile profile = new FirefoxProfile(
+                new java.io.File("C:\\Users\\ACER\\AppData\\Roaming\\Mozilla\\Firefox\\Profiles\\il9atcjx.Reem"));
+        options.setProfile(profile);
+
+        driver = new FirefoxDriver(options);
+        driver.manage().window().maximize();
+    }
+
+    @Given("user navigates to the Request an item page")
+    public void user_navigates_to_the_request_an_item_page() throws InterruptedException {
+        driver.get(
+                "https://www.temu.com/bgch_request_item.html?enter_scene=support&_x_sessn_id=27msnu1a61&refer_page_name=support-center&refer_page_id=10318_1744543279120_hjfsoq2kdl&refer_page_sn=10318");
+        Thread.sleep(1000);
+    }
+
+    @When("user pastes the link into the text box")
+    public void user_pastes_the_link_into_the_text_box() {
+    	 String originalWindow = driver.getWindowHandle();
+        WebElement input = driver.findElement(By.cssSelector(".input-2sdxr"));
+        input.sendKeys("https://surl.li/rfydjv");
+    }
+
+    @When("clicks on the submit feedback button")
+    public void clicks_on_the_submit_feedback_button() throws InterruptedException {
+        WebElement submit = driver.findElement(By.className("btn-2ugbv"));
+        submit.click();
+        Thread.sleep(500);
+    }
+
+    @Then("a prompt stating {string} appears")
+    public void a_prompt_stating_appears(String expectedMessage) throws InterruptedException {
+        Thread.sleep(1000);
+        WebElement message = driver.findElement(By.cssSelector(".message"));
+        String actualMessage = message.getText();
+
+        System.out.println("Message shown: " + actualMessage);
+        if (!actualMessage.contains(expectedMessage)) {
+            System.out.println("❌ Expected message not found!");
+            assert false : "Expected '" + expectedMessage + "' but got '" + actualMessage + "'";
+        } else {
+            System.out.println("✅ Correct message displayed.");
+        }
+
+        Thread.sleep(2000);
+        driver.quit();
+    }
+}

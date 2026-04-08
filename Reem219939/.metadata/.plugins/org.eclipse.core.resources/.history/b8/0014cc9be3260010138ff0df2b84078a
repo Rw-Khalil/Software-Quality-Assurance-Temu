@@ -1,0 +1,44 @@
+package cucumber__;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.firefox.FirefoxOptions;
+import org.openqa.selenium.firefox.FirefoxProfile;
+
+import io.cucumber.java.en.And;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+
+public class RequestItemStepDef {
+	 @Given("user is logged in \r\n"
+	 		+ "		And user has a linked copied \r\n"
+	 		+ "		And user is on the \"Support\" page")
+	 public void given() {
+		 System.setProperty("webdriver.gecko.driver",
+					"C:\\Users\\ACER\\Downloads\\geckodriver-v0.36.0-win32\\geckodriver.exe");
+
+			FirefoxOptions options = new FirefoxOptions();
+			options.setBinary("C:\\Program Files\\Mozilla Firefox\\firefox.exe");
+
+			FirefoxProfile profile = new FirefoxProfile(
+					new java.io.File("C:\\Users\\ACER\\AppData\\Roaming\\Mozilla\\Firefox\\Profiles\\il9atcjx.Reem"));
+
+			options.setProfile(profile);
+
+			// Initialize Firefox WebDriver
+			WebDriver driver = new FirefoxDriver(options);
+	 }
+	 
+	 @And("")
+	 
+	 @When("user enters valid credentials")
+	 public void when() {
+		 
+	 }
+	 
+	 @Then("prompt stating \"Submitted successfully\" appears")	
+	 public void then() {
+		 
+	 }
+}

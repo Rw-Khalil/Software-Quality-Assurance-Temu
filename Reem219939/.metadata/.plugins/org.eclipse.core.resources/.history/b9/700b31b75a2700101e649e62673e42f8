@@ -1,0 +1,7 @@
+Feature: Request an Item Action
+Scenario: Item not requested due to empty field
+	Given user is logged in
+		And user is on the "Request an item" page
+	When user leaves the field empty
+		And clicks on the "Submit feedback" button
+	Then a prompt stating "Submitted successfully" appears

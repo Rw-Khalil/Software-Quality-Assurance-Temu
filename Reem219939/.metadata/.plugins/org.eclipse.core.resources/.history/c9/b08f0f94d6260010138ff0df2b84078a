@@ -1,0 +1,23 @@
+package testngpack;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.testng.annotations.*;
+
+public class SupportSearchEmptyTest extends BaseClass {
+
+    @Test
+    public void emptySearchTest() {
+        driver.get("https://www.temu.com/support-center.html");
+        WebElement search = driver.findElement(By.className("searchIconContainer-YnPN1"));
+        search.click();
+
+        WebElement message = driver.findElement(By.cssSelector(".message"));
+
+        if (message.isDisplayed()) {
+            System.out.println("✅ Message displayed successfully.");
+        } else {
+            System.out.println("❌ Message not displayed.");
+        }
+    }
+}

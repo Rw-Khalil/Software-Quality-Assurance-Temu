@@ -1,0 +1,38 @@
+package stepDefinitions;
+
+import org.openqa.selenium.*;
+import org.openqa.selenium.firefox.*;
+import io.cucumber.java.en.*;
+
+public class RequestItemStepDef {
+
+    WebDriver driver;
+
+    @Given("I am logged in and on the Support Center page")
+    public void i_am_on_support_center_page() {
+        System.setProperty("webdriver.gecko.driver", "C:\\Users\\ACER\\Downloads\\geckodriver-v0.36.0-win32\\geckodriver.exe");
+        FirefoxOptions options = new FirefoxOptions();
+        FirefoxProfile profile = new FirefoxProfile(
+            new java.io.File("C:\\Users\\ACER\\AppData\\Roaming\\Mozilla\\Firefox\\Profiles\\il9atcjx.Reem")
+        );
+        options.setProfile(profile);
+        driver = new FirefoxDriver(options);
+        driver.manage().window().maximize();
+        driver.get("https://www.temu.com/support-center.html");
+    }
+
+    @When("I search for valid input {string}")
+    public void i_search_for_valid_input(String keyword) {
+        WebElement searchBox = driver.findElement(By.xpath("//input[contains(@class, 'input-1Rrsq')]"));
+        searchBox.clear();
+        searchBox.sendKeys(keyword);
+        driver.findElement(By.className("searchIconContainer-YnPN1")).click();
+    }
+
+    @Then("I should see relevant articles containing {string}")
+    public void i_should_see_relevant_articles(String expected) {
+        WebElement result = driver.findElement(By.xpath("//*[contains(text(), '" + expected + "')]"));
+        assert result.isDisplayed();
+        driver.quit();
+    }
+}

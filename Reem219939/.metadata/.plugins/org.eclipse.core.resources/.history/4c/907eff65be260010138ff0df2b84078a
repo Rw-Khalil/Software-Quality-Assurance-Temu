@@ -1,0 +1,85 @@
+package testngpack;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.firefox.FirefoxOptions;
+import org.openqa.selenium.firefox.FirefoxProfile;
+import org.testng.annotations.*;
+
+public class TestClass {
+
+    WebDriver driver;
+
+    @BeforeMethod
+    public void beforeMethod() {
+        System.out.println("Starting Test On Firefox Browser");
+        System.setProperty("webdriver.gecko.driver", "C:\\Users\\ACER\\Desktop\\geckodriver-v0.36.0-win64\\geckodriver.exe");
+
+        FirefoxOptions options = new FirefoxOptions();
+        options.setBinary("C:\\Program Files\\Mozilla Firefox\\firefox.exe");
+
+        FirefoxProfile profile = new FirefoxProfile(new java.io.File("C:\\Users\\ACER\\AppData\\Roaming\\Mozilla\\Firefox\\Profiles\\il9atcjx.Reem"));
+        options.setProfile(profile);
+
+        driver = new FirefoxDriver(options);
+    }
+
+    @Test(dataProvider = "linkProvider")
+    public void testRequestItemSubmission(String link) {
+        try {
+            driver.manage().window().maximize();
+            driver.get("https://www.temu.com/bgch_request_item.html");
+            Thread.sleep(3000);
+
+            WebElement input = driver.findElement(By.cssSelector(".input-2sdxr"));
+            input.sendKeys(link);
+
+            // Store the current window handle
+            String originalWindow = driver.getWindowHandle();
+
+            WebElement submit = driver.findElement(By.className("btn-2ugbv"));
+            submit.click();
+            Thread.sleep(2500);
+
+            // ✅ Check for new window/tab
+            for (String windowHandle : driver.getWindowHandles()) {
+                if (!windowHandle.equals(originalWindow)) {
+                    // Switch to the new tab
+                    driver.switchTo().window(windowHandle);
+                    System.out.println("New tab detected. Closing it...");
+                    driver.close();
+                    // Switch back to original tab
+                    driver.switchTo().window(originalWindow);
+                    break;
+                }
+            }
+
+            Thread.sleep(1000);  // slight delay to allow tab closing
+
+            WebElement message = driver.findElement(By.cssSelector(".message"));
+            System.out.println("Response message: " + message.getText());
+            Thread.sleep(4000);
+
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+
+
+    @DataProvider(name = "linkProvider")
+    public Object[][] linkProviderMethod() {
+        return new Object[][] {
+            {"https://surl.li/rfydjv"},
+            {"hello"},
+            {""}
+        };
+    }
+
+    @AfterMethod
+    public void afterMethod() {
+        driver.quit();
+        System.out.println("Finished Test On Firefox Browser");
+    }
+}

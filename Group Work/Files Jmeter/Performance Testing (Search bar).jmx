@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
+  <hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="Test Plan">
+      <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+        <collectionProp name="Arguments.arguments"/>
+      </elementProp>
+    </TestPlan>
+    <hashTree>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Performance Testing (Search bar)">
+        <intProp name="ThreadGroup.num_threads">100</intProp>
+        <intProp name="ThreadGroup.ramp_time">30</intProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller">
+          <stringProp name="LoopController.loops">1</stringProp>
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+        </elementProp>
+      </ThreadGroup>
+      <hashTree>
+        <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree">
+          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <objProp>
+            <name>saveConfig</name>
+            <value class="SampleSaveConfiguration">
+              <time>true</time>
+              <latency>true</latency>
+              <timestamp>true</timestamp>
+              <success>true</success>
+              <label>true</label>
+              <code>true</code>
+              <message>true</message>
+              <threadName>true</threadName>
+              <dataType>true</dataType>
+              <encoding>false</encoding>
+              <assertions>true</assertions>
+              <subresults>true</subresults>
+              <responseData>false</responseData>
+              <samplerData>false</samplerData>
+              <xml>false</xml>
+              <fieldNames>true</fieldNames>
+              <responseHeaders>false</responseHeaders>
+              <requestHeaders>false</requestHeaders>
+              <responseDataOnError>false</responseDataOnError>
+              <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+              <assertionsResultsToSave>0</assertionsResultsToSave>
+              <bytes>true</bytes>
+              <sentBytes>true</sentBytes>
+              <url>true</url>
+              <threadCounts>true</threadCounts>
+              <idleTime>true</idleTime>
+              <connectTime>true</connectTime>
+            </value>
+          </objProp>
+          <stringProp name="filename"></stringProp>
+        </ResultCollector>
+        <hashTree/>
+        <ResultCollector guiclass="SummaryReport" testclass="ResultCollector" testname="Summary Report">
+          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <objProp>
+            <name>saveConfig</name>
+            <value class="SampleSaveConfiguration">
+              <time>true</time>
+              <latency>true</latency>
+              <timestamp>true</timestamp>
+              <success>true</success>
+              <label>true</label>
+              <code>true</code>
+              <message>true</message>
+              <threadName>true</threadName>
+              <dataType>true</dataType>
+              <encoding>false</encoding>
+              <assertions>true</assertions>
+              <subresults>true</subresults>
+              <responseData>false</responseData>
+              <samplerData>false</samplerData>
+              <xml>false</xml>
+              <fieldNames>true</fieldNames>
+              <responseHeaders>false</responseHeaders>
+              <requestHeaders>false</requestHeaders>
+              <responseDataOnError>false</responseDataOnError>
+              <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+              <assertionsResultsToSave>0</assertionsResultsToSave>
+              <bytes>true</bytes>
+              <sentBytes>true</sentBytes>
+              <url>true</url>
+              <threadCounts>true</threadCounts>
+              <idleTime>true</idleTime>
+              <connectTime>true</connectTime>
+            </value>
+          </objProp>
+          <stringProp name="filename"></stringProp>
+        </ResultCollector>
+        <hashTree/>
+        <ResultCollector guiclass="StatGraphVisualizer" testclass="ResultCollector" testname="Aggregate Graph">
+          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <objProp>
+            <name>saveConfig</name>
+            <value class="SampleSaveConfiguration">
+              <time>true</time>
+              <latency>true</latency>
+              <timestamp>true</timestamp>
+              <success>true</success>
+              <label>true</label>
+              <code>true</code>
+              <message>true</message>
+              <threadName>true</threadName>
+              <dataType>true</dataType>
+              <encoding>false</encoding>
+              <assertions>true</assertions>
+              <subresults>true</subresults>
+              <responseData>false</responseData>
+              <samplerData>false</samplerData>
+              <xml>false</xml>
+              <fieldNames>true</fieldNames>
+              <responseHeaders>false</responseHeaders>
+              <requestHeaders>false</requestHeaders>
+              <responseDataOnError>false</responseDataOnError>
+              <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+              <assertionsResultsToSave>0</assertionsResultsToSave>
+              <bytes>true</bytes>
+              <sentBytes>true</sentBytes>
+              <url>true</url>
+              <threadCounts>true</threadCounts>
+              <idleTime>true</idleTime>
+              <connectTime>true</connectTime>
+            </value>
+          </objProp>
+          <stringProp name="filename"></stringProp>
+        </ResultCollector>
+        <hashTree/>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="HTTP Request">
+          <stringProp name="HTTPSampler.domain">www.temu.com</stringProp>
+          <stringProp name="HTTPSampler.protocol">https</stringProp>
+          <stringProp name="HTTPSampler.path">/api/phantom/xg/pfb/a4</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{appKey: &quot;fe&quot;,…}&#xd;
+appKey&#xd;
+: &#xd;
+&quot;fe&quot;&#xd;
+data&#xd;
+: &#xd;
+&quot;0aeJzNWutu41hyxo5yWQTBYhEMBotgMRGE3kb3wJZ5p9ibxi4lUTZl3UxRF8poCLwcSlxRJJsXyZ7GvEh-5BnyK0-QB8jPID_9a5GHCLYOKcmk2rZ6gF3suBuyWKf4VZ06VXXq1PFD6RcbFEaO7z2U_oGq1qrEQ-lrIxA6H7VlUxEfid_q7RhteKs96bUVc-E_lF7TLL1J5iTPsIJQ40iGZ5mH0t_pMh7bXhgLczkP0ccERfHcidH6ofQrPRDkkFHsabI0H0rf1Zfc8rLGMfoVN1KYZmyR3mAK8vUg7nt-XRtuH0r__82nijGLKu8qXf97x3X1C7ZKlN9MHM_yt1G5p5ZJokr8tgwEjvlt-Y5j3pbFIHDRBBnXTnzB0nyV5spvrq_Ubues7DorVL5E5sp_W24sQ3-NLkgaEPG_8lC39dDZvVI5qxjtcTfR3PlUaMnm0phV3t0SZ7buRij7_HBWsRiX-xjcgHrAb7Xj6Wam9FQTE5B3PhoCFbHjcTzr-arQ6lowQDFnFbstDCKm3Z7VlDEgjyrvamcVnXU7G0ZpoK7SMRd_0KxAtW4WIJTkCf6MJDgeBCLtTosYsjfskpa6sO0Z-wfTBmPVmSvPGTNkbXv0gtmOO5tg1pt0Fd5chH2LmYvDqaRIoApN4Un2Rhs2bipdhUbbDpoxq8q7c5Ii8kN4PqIdOqZ-0dCd0MfTYoLuWiN7E0uGQc-Py_pGd1zdcBGM6u2ZFvpWc9IFfSqwODSVmWISacv2BCkTWzTqMxZkxWGCQBYrGJug15p2lesn8NCMtdayIg0FSzGXWuVdtgxYTnejLRsT0PD2tpIt6W8oYtBswefYQVsUwusDP4wxEtCavpmskRfD15YfrvW4cnb7qRLfBwjE6uA5MMkY4uE3VCuwbHg3SmzbuUPYBTHhh7MDd4zuAOYZtg8fznb6OMn6p6NR1zFDP_JtLE2yFj8hW_1E1MjyBogyEseNzx1AxRb6a2kEEayzwnWajgftLiSL7mwGSSGLGqs91hOGnE8j9toWBxCJGd2cKdaGddtqMtYPvExgxtfj3jSq63bdBt5dDEG6n258Fitz6fsLF5Vlz6zi_Mf28ICh18iRuqCnM4jlT5UlRJrAsPv88phv4ANnRBgnKUgsFowQP_wA-XynpTtZwHaTplq8o_wSMtP1WhsPYJNJNYFNxp7NzGQ2Roop8EiUH0r_W_pUMdOgxqaCeYBaJrLhIUkNtnY8x3AdD_LIjuLpG2ehx354oCAXmXHoewdC4q08f5vlCjyjMPFiJy_BCHXPwouQ6gWE3R6Zo2yRsQFX7enpewfqKv-UgO0PD_Mg9E0U5VExaR3EBwo2Vtn2l5O4PT5Xa5ZlbK_sh9J_f7WM4yB6d3Gx3W6rsJMmVdNfX0RJEIBHnpvghyisLuO1-7sQ2SicB_oCzT3Q7H2E9DDdhqPEjV_nRh3rPUkQhIC3b44iajQNS8rNCWuzrPH8ymbzzJGXMb-e380jmIKHX9epLXlvfh8uqddONDd0c_WehC0eL6qjKY2JyV4_lFqfKov70G-5OrjsPmWbJsoRsIOYsMl-lNnGFBzk53gNHkq_xhuCp5Ou0rWmBtD_-NVt3j3Lb7KHt2BHsXfZkfaEs_I4cVe6VyarNK4UhlvHjodL3UJhuYk2jomAlhjfoxBKgDfEHUyMaBBN6e3bs3Ke1wodWHUMn2WEw5cy_LrsZI-XHRADQvoB8uC7NCxT8LjP-m8rH9KJZFGEzGUDQUX1TW57hifEtjuxdtea1qDa2QcCZ7YFbeOT7YnV5mZN1TY0ejpdR0ZzBjXWzkTfYmSwtajWBEUXV4-v_-qxElE6oMLtYzHiYZ2-hY14-lFjRfWcVJCIy7zdm68gc6gbpq0hs31t1dWZefNQ-ptbeAdWFjZv3Zop3TZgfndbaSWeiZNcNfaHceh4iwyaca89WelNY-Ua1aHM-5qiGIKjGYqgcW2J93mN_IiX-o-QBcWOLA6l5nzQl3vqfCjPpLkC6ynhrAI2omhIKXuejtyT5hO5qV7leYBhqEq9htyZj8XOSJp3xSGUEBQUpEyN5hj-cXyiyKr0_HBdbFyfxEiZngHqitO5Kk3VkSKlU4GyjhQgFWL6WJYmg76izptydwiapyP4A-s_qg_kqQTgsgpjUCCmb0gKgM1FVVXkOpBJrkAf9eRWX-nCY0PtK_g1QthziIom9y4fh2gyG2j0u3UwYvOgpdwVLyUMheVyRcFP8uCSMT_NJwdbinjZlWA9n9FxeCU2sX4dWMURfh8kDuV-D5eKaVBddoZpNEEEF6IrR89F2VllLPWafSV7PYtVBShQ5D7SDmF7LAtHbE7EMXRqtlEdu8TgaHFJjq7tTJaJq49aLUkpLP2oh90ELJ6pOJ9IddCisNPmU9mBfa__4YW_cJLDk6Af_SKbAkUwcC7BQ1JHwgs6TH1DbkiwlMeOf2CRe82nOfbgnX4TPF3ELs1mI3DUnMwz62E_fMaLwHsH_R6WUbD9UTw8wyUqiqg9qiBqqajHGQ6U_qUidjEHBGK_1RpKauXdTvN9QBWw8UEunRYko2EquiVJzTQ_DKWBCHlZKrzwPDukPknpSOIYFr4oYqfcSyIO-WGH3-h3wM-AKjau0gU5GHQodgcdvDBPG67e6TeusdTd8Gf2P2Y4ZJNjBg4Oj5jhQM_iAphx2AMDv0sUhRd3TsexLL1T-CDghSWmGJbfyzvwv-g6-Td2wP2ROhipT9v-gCX3nuUZSgogzSeirM5VuSsBHhS_hbjAYSFNwfaUwAgcD587nTsyHs2_uo95ANChMtVdR4eyMavi83GUunVPHvZVpT_Q5kDNNondpHCWlZRqpz-Ztzp9Ua0GITKdrI4lAfs5Nih-F6ir32Xh-TKXg7E-4-pKTXkEvnpaaoHzJcFPMD4t-0q-vPpcMkW_wJeTS0HAn-BLxT7DB4Gcl_rZdA9MjyLpU0xYHt6_D354al2fZywa-BTf3r7HfC-t7ou8L4t_YYWPWZ9f4xc4j1b5JOdhnZ_k_Hyln2UrrvUJtv1qH--K-5zAwXnpjd4WOhuZRUqtPrEXV6zONqFvqtzCuVpIfziGonmKpEn6jKjisxv8ULAVkjWWF0go09_YM6sdBstg2q2PRjdXzZnm6VDp07hGt7VlBzqWH43cweAXdjCehgEcyf_nZwJvEEQNkSwB0CSpExTBkgSgkwRNo57e-zP-h9OL2RXmG6auTYWehU-C__f3nyp6Yjm-Ch0USIy7p6q_gDNlBc7UBnRp7nETMiWvA_opsh8kaZvlmL7VN0-iMPgwv9bvDTin74gd3w_2eXnpRNBzuN8_RvdevESRc8jbG8dCjwqnT9UlxTFFWRkdegvrp-ibQMiTQY2U3oCGXtQPnQX2nZy0vHopYRAi19etPc3xgiRuQLM9CaFrsTudp8SWA03XPBducklw2ktbVrsZQgXpb0Pfh_5FRlkg3_Wzvteh5-RvvbxI3Hs8UjUyQyeIm7jbsCfB_BvhfRD7i1APljubgt-fIZZtw4EX3dTqI6vOd7MO-UOpcnvoqWS_wcN_jrSgDV2mJdvVwxWKgWLMetZD6Z8Sz0K24yH4_o_TsHW-Ajf_jmyNE21L2j12nRgt_2pEXzZrcJzNDuIK0s26Yd1ID6X_-hn4W-Wdl7guNIpgPRgKsRTD186pGi-cM4JNneuMzZ0j6KuQNUKneHAdmPr-HTBG9gVMmX2Bdlb2BfwXf4Gp_nIXbhB5__pyuKUthHgaynXb6IF-A4Y2bJ0hCZOuIY7naYEWoPnACBYFxbBgGZRtWASPINq_RppgRQz7ETfmXkE9WyUYGq5xKJ4lOYKHTsPhuI45BjZtGjYPnzWKtnlWFyidIQwd1WzEmjqH-0iIYQkOVMKNvBjuMqYxZIx_B5OZrg6NI-hJpf6fPuHeGTzdfgBHdnC77RP8yhMj5KZU6K-aS2Rdo_tsBOzzatcm2yjR0jLvmisTFPw1KfBVhquCYaoUA5nsla21extYkpsaOxmL3jXuZvzH395W9g01aNVGVdyvRWlLbbXFlAvHIjmGZGpQidZg5fbMgavfVxfp-StrwEHAoxTiwkIx3FVEv4O-GIxUkeN5_iaNhLRf93rpvtfD1wv3_WqbA8TtPMeLYh38fJ1CYub5KtnqcHN1xGjrJjJ8f5XyqcB3_SRbvHVi3A7EXL-Pln6AIY95nFW8A_r9E8P3fhInRjbHp8YDBzcc4Vovs8JOxgUOum-s2Xiw4XCTGYLqP_8FmuKm60CDEgpfihYgCtInuL9harCv235oQhScw36HG7BgiTVkrF1LkoMymWFxp_wAwRCwxR8g6C-C4IsQcLmXh8CN6lMQPEEVILhafiIUD4AnIagiBI9PpTkIeO8kBMcXIQSYfQ4C3yqegqgVtagRUI_8yIkItSOIghZ4WqcgaiTzEgRumpyEoOkjWxQWFReiJyHYI3MWVoTGJdhJCP5IC3yqfYRgwFdPQghHEFxhIrhxcgpCII8h8otKs19gC4EmihBsYSLsF0xEYI8gcFvlR0JwxUjlGeDMQXxBsAtHDs7jhmQOAnQ6CXHk4Dw-fzxCcCe1YGGPPppIIcxoDrLHSQi6GCMcXzDn6UgFCLboFxwDnYFc7vwSLYQjLehCjAgnFxVXLEIRAjfNfiTEkXdyZD790sLJSAUI5kgLsmDOL4AgeZY7skXBtb7ALygoKooQONU9Jj7utC0oOL8dBXveO0n-CyAoojgR6M_mIXBv7yQEJfyAb4QQO7tJtMAfCuPZ7pbo1Y7mKObYmtxMZxrcamX3R_AHRNehr-y4v4Ib4G8sRugBCWk9qBL_7atPlSTEFd8tvlb2Q1wS3lZEuC6MItVfwdXVWQX-nCi8H6Y3unDD-yOfRdcF0gLFkovw7X1Uv1f1RXqFe_zmh_SYHQhtOAdrdrQco7o909hm46H0z4-G4AQen081dwulKPxllJVel2VH5j8BMid-Iw&quot;&#xd;
+sign&#xd;
+: &#xd;
+&quot;c961488ab38b0e16c2ebe3da32bda09ca99252a7&quot;&#xd;
+timestamp&#xd;
+: &#xd;
+&quot;1746208652697&quot;</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager">
+            <collectionProp name="HeaderManager.headers">
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Content-Type</stringProp>
+                <stringProp name="Header.value">application/json</stringProp>
+              </elementProp>
+            </collectionProp>
+          </HeaderManager>
+          <hashTree/>
+        </hashTree>
+      </hashTree>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>

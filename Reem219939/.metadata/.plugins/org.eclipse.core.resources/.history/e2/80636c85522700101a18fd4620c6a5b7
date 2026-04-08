@@ -1,0 +1,5 @@
+Feature: Support Center Search Action
+  Scenario: Search with invalid input
+    Given User is on the support center page
+    When User searches for "sfs"
+    Then User should see "No results for "sfs""

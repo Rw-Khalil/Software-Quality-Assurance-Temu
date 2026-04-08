@@ -1,0 +1,5 @@
+Feature: Empty search in support center 
+Scenario: Search with empty input
+    Given I am on the support center pagess
+    When I click the search button without typing
+    Then I should see a"Please enter a search term"

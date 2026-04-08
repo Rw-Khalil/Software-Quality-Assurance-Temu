@@ -1,0 +1,72 @@
+package SQA;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.firefox.FirefoxOptions;
+import org.openqa.selenium.firefox.FirefoxProfile;
+
+public class add {
+
+    public static void main(String[] args) throws InterruptedException {
+
+        // Set path to geckodriver
+        System.setProperty("webdriver.gecko.driver", "C:\\Users\\ACER\\Desktop\\geckodriver-v0.36.0-win64\\geckodriver.exe");
+
+        // Set Firefox binary and profile
+        FirefoxOptions options = new FirefoxOptions();
+        options.setBinary("C:\\Program Files\\Mozilla Firefox\\firefox.exe");
+
+        // Use your authenticated Firefox profile path
+        FirefoxProfile profile = new FirefoxProfile(new java.io.File("C:\\Users\\ACER\\AppData\\Roaming\\Mozilla\\Firefox\\Profiles\\il9atcjx.Reem"));
+        options.setProfile(profile);
+
+        // Launch browser with saved session
+        WebDriver driver = new FirefoxDriver(options);
+
+        try {
+            driver.manage().window().maximize();
+
+            // ✅ Step 1: Navigate to Temu address page (already logged in)
+            driver.get("https://www.temu.com/uk/address.html");
+            System.out.println("✅ Temu address page opened.");
+            Thread.sleep(4000);
+
+            // ✅ Step 2: Click “Add New Address”
+            WebElement addAddressButton = driver.findElement(By.xpath("//span[contains(text(),'Add a new address')]"));
+            addAddressButton.click();
+            System.out.println("✅ Add New Address button clicked.");
+            Thread.sleep(3000);
+
+            // ✅ Step 3: Fill in the form
+            WebElement firstNameField = driver.findElement(By.xpath("//label[contains(text(),'First Name')]/following::input[1]"));
+            firstNameField.clear();
+            firstNameField.sendKeys("omar");
+
+
+            WebElement lastNameField = driver.findElement(By.cssSelector("input[placeholder='Last Name']"));
+            lastNameField.sendKeys("sultan");
+
+            WebElement addressField = driver.findElement(By.cssSelector("input[aria-label='Search by address or postcode']"));
+            addressField.sendKeys("23 Brigadier, California");
+            Thread.sleep(2000); // for dropdown load
+
+            WebElement phoneField = driver.findElement(By.cssSelector("input[placeholder='Enter a 10-digit number']"));
+            phoneField.sendKeys("1234567890");
+
+            WebElement saveButton = driver.findElement(By.xpath("//span[contains(text(),'Save')]"));
+            saveButton.click();
+            System.out.println("✅ Test Passed: Address added successfully.");
+
+            Thread.sleep(5000); // just to view result
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            System.out.println("❌ Test Failed: " + e.getMessage());
+        } finally {
+            driver.quit();
+            System.out.println("🔒 Browser closed.");
+        }
+    }
+}

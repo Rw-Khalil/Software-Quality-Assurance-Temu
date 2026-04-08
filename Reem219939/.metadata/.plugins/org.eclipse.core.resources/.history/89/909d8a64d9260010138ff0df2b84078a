@@ -1,0 +1,32 @@
+package testngpack;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.testng.annotations.*;
+
+public class SupportSearchInvalidTest extends BaseClass {
+
+    @Test
+    public void invalidSearchTest() throws InterruptedException {
+        driver.get("https://www.temu.com/support-center.html");
+        Thread.sleep(1000);
+
+        WebElement searchBox = driver.findElement(By.xpath("//input[contains(@class, 'input-1Rrsq')]"));
+        searchBox.sendKeys("sfs");
+        Thread.sleep(1000);
+
+        WebElement search = driver.findElement(By.className("searchIconContainer-YnPN1"));
+        search.click();
+
+        Thread.sleep(5000); 
+
+        WebElement result = driver.findElement(By.xpath("//*[contains(text(), 'No results for')]"));
+
+        if (result != null) {
+            System.out.println(result.getText());
+            System.out.println("Expected result was displayed");
+        } else {
+            System.out.println("Expected result was not displayed.");
+        }
+    }
+}

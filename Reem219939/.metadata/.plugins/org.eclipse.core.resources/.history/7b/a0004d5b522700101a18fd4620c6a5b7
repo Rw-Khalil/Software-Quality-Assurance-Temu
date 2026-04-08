@@ -1,0 +1,6 @@
+Feature: Support Center Search
+  Scenario: Search with valid input
+    Given User is logged into the system and in a country/region that supports this feature
+    User is in the support center 
+    When User inputs "order"
+    Then User should see relevant articles with "Order"

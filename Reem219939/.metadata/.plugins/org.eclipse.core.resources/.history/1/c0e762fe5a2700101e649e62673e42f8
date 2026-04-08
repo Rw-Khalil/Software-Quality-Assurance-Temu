@@ -1,0 +1,7 @@
+Feature: Request an Item Action
+Scenario: Item not requested due to invalid field input
+	Given user is logged in
+		And user navigates to Request an item
+	When user pastes the link into the text box 
+		And clicks on the "Submit feedback" button
+	Then a prompt stating "Submitted successfully" appears

@@ -1,0 +1,42 @@
+package SQA_TestNG;
+
+import org.testng.annotations.Test;
+import org.testng.annotations.BeforeMethod;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.firefox.FirefoxOptions;
+import org.openqa.selenium.firefox.FirefoxProfile;
+import org.testng.annotations.AfterMethod;
+
+public class RequestItemTest {
+
+	@BeforeMethod
+	public void beforeMethod() {
+		System.out.println("Starting Test On Firefox Browser");
+		System.setProperty("webdriver.gecko.driver",
+				"C:\\Users\\ACER\\Downloads\\geckodriver-v0.36.0-win32\\geckodriver.exe");
+
+		FirefoxOptions options = new FirefoxOptions();
+		options.setBinary("C:\\Program Files\\Mozilla Firefox\\firefox.exe");
+
+		FirefoxProfile profile = new FirefoxProfile(
+				new java.io.File("C:\\Users\\ACER\\AppData\\Roaming\\Mozilla\\Firefox\\Profiles\\il9atcjx.Reem"));
+
+		options.setProfile(profile);
+
+		// Initialize firefox WebDriver
+		WebDriver driver = new FirefoxDriver(options);
+	}
+
+	@Test
+	public void f() {
+
+	}
+
+	@AfterMethod
+	public void afterMethod() {
+		 driver.close(); 
+		  System.out.println("Finished Test On Firefox Browser");
+	}
+
+}

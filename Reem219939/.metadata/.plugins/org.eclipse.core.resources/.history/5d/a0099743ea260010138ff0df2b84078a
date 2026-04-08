@@ -1,0 +1,16 @@
+Feature: Support Center Search
+
+  Scenario: Search with invalid input
+    Given I am on the support center page
+    When I search for "sfs"
+    Then I should see "No results for "sfs""
+
+  Scenario: Search with empty input
+    Given I am on the support center page
+    When I click the search button without typing
+    Then I should see "Please enter a search term"
+
+  Scenario: Search with valid input
+    Given I am on the support center page
+    When I search for "order"
+    Then I should see "Order"

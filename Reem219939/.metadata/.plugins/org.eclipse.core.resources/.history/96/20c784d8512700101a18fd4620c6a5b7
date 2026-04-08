@@ -1,0 +1,41 @@
+package stepDefinitions;
+
+import org.openqa.selenium.*;
+import org.openqa.selenium.firefox.*;
+import io.cucumber.java.en.*;
+
+public class SupportSearchEmptyStepsDef {
+
+    WebDriver driver;
+
+    @Given("User is logged in and in a country/region that supports this feature")
+    public void i_am_on_support_center_page_empty() {
+        System.setProperty("webdriver.gecko.driver", "C:\\Users\\ACER\\Desktop\\geckodriver-v0.36.0-win64\\geckodriver.exe");
+        FirefoxOptions options = new FirefoxOptions();
+        FirefoxProfile profile = new FirefoxProfile(
+            new java.io.File("C:\\Users\\ACER\\AppData\\Roaming\\Mozilla\\Firefox\\Profiles\\il9atcjx.Reem")
+        );
+        options.setProfile(profile);
+        driver = new FirefoxDriver(options);
+        driver.manage().window().maximize();
+        
+    }
+    @And("User navigates to the support center page")
+    public void navigate() {
+    	driver.get("https://www.temu.com/support-center.html");
+    }
+
+    @When("User clicks the search button without typing")
+    public void i_leave_search_bar_empty_and_click_search() {
+        WebElement searchBox = driver.findElement(By.xpath("//input[contains(@class, 'input-1Rrsq')]"));
+        searchBox.clear();
+        driver.findElement(By.className("searchIconContainer-YnPN1")).click();
+    }
+
+    @Then("Prompt stating {string} is displayed")
+    public void i_should_see_prompt(String expected) {
+        WebElement message = driver.findElement(By.xpath("//*[contains(text(), '" + expected + "')]"));
+        assert message.isDisplayed();
+        driver.quit();
+    }
+}

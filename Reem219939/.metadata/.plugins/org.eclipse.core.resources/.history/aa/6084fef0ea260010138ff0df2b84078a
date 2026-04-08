@@ -1,0 +1,13 @@
+package testRunners;
+
+import io.cucumber.testng.CucumberOptions;
+import io.cucumber.testng.AbstractTestNGCucumberTests;
+
+@CucumberOptions(
+    features = "src/test/resources/features/support_search.feature",
+    glue = "stepDefinitions",
+    plugin = {"pretty", "html:target/support-search-report.html"},
+    monochrome = true
+)
+public class SupportSearchRunner extends AbstractTestNGCucumberTests {
+}

@@ -1,0 +1,10 @@
+/**
+ * 
+ */
+/**
+ * 
+ */
+module SQA_TestNG {
+	requires org.testng;
+	
+}

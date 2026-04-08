@@ -1,0 +1,11 @@
+/**
+ * 
+ */
+/**
+ * 
+ */
+module SQA_TestNG2 {
+	requires org.testng;
+	requires junit;
+	requires org.junit.jupiter.api;
+}

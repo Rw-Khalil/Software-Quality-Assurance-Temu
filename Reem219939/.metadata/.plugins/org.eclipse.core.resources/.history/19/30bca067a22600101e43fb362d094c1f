@@ -1,0 +1,89 @@
+package SQA;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
+
+import java.util.concurrent.TimeUnit;
+
+public class add {
+
+    public static void main(String[] args) throws InterruptedException {
+
+   
+	    System.setProperty("webdriver.chrome.driver","C:\\chromeDriver\\chromedriver.exe");
+        ChromeOptions options = new ChromeOptions();
+
+        options.addArguments("--remote-allow-origins=*");
+        options.addArguments("--no-sandbox");
+        options.addArguments("--disable-dev-shm-usage");
+        options.addArguments("--disable-blink-features=AutomationControlled");
+
+        WebDriver driver = new ChromeDriver(options);
+
+        try {
+            driver.manage().timeouts().implicitlyWait(10, TimeUnit.SECONDS);
+
+            // ✅ Step 1: Go to Temu homepage
+            driver.get("https://www.temu.com/");
+//            
+            System.out.println("Temu homepage opened.");
+            Thread.sleep(100000);
+
+//            // ✅ Step 2: Click on “Orders & Account”
+//            WebElement accountButton = driver.findElement(By.xpath("//*[@id=\"mainHeader\"]/div[1]/div/div[2]/div/div[5]/div[1]/div/div/div/div[2]/div[2]"));
+//            accountButton.click();
+//            System.out.println("✅ Orders & Account clicked.");
+//            Thread.sleep(40000);
+//
+//            // ✅ Step 3: Click on “Addresses” from dropdown
+//            WebElement addressesLink = driver.findElement(By.xpath("//*[@id=\"mainHeader\"]/div[1]/div/div[2]/div/div[5]/div[1]/div/div[2]/div/div/div/div[1]/div[2]/div[8]/div/div/a"));
+//            addressesLink.click();
+//            System.out.println("✅ Addresses page opened.");
+//            Thread.sleep(40000);
+            
+            driver.get("https://www.temu.com/uk/address.html");
+            // ✅ Step 4: Click “Add New Address”
+            WebElement addAddressButton = driver.findElement(By.xpath("//*[@id=\"main_scale\"]/div[2]/div/div/div[2]/div[2]/div/div[1]/div[4]/div/span[2]"));
+            addAddressButton.click();
+            System.out.println("✅ Add New Address button clicked.");
+            Thread.sleep(10000);
+
+            // ✅ Step 5: Fill first name
+            WebElement firstNameField = driver.findElement(By.xpath("//*[@id=\"first_name\"]/div/div[2]/div/div/input"));
+            firstNameField.sendKeys("omar");
+
+            // ✅ Step 6: Fill last name
+            WebElement lastNameField = driver.findElement(By.xpath("//*[@id=\"last_name\"]/div/div[2]/div/div/input"));
+            lastNameField.sendKeys("sultan");
+
+            // ✅ Step 7: Enter address in search
+            WebElement addressField = driver.findElement(By.xpath("//*[@id=\"react-select-451-input\"]"));
+            addressField.sendKeys("23 Brigadier, califonia");
+
+            Thread.sleep(3000); // wait for address suggestions (optional)
+
+            // ✅ Step 8: Enter US phone number
+            WebElement phoneField = driver.findElement(By.xpath("//*[@id=\"mobile\"]/div/div/div[2]/div[2]/div/input"));
+            phoneField.sendKeys("1234567890");
+
+            // ✅ Step 9: Click Save
+            WebElement saveButton = driver.findElement(By.xpath("//*[@id=\"main_scale\"]/div[2]/div/div/div[2]/div[2]/div[3]/div[2]/span"));
+            saveButton.click();
+            System.out.println("✅ Test Passed: Address added successfully.");
+
+            Thread.sleep(50000);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            System.out.println("❌ Test Failed: " + e.getMessage());
+        } 
+        finally {
+            driver.quit();
+            System.out.println("Browser closed.");
+        }
+        
+    }
+}

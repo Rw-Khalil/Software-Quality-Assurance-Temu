@@ -1,0 +1,5 @@
+Feature: Support Center Search
+  Scenario: Search with valid input
+    Given User is in the support center 
+    When User inputs "order"
+    Then user should see relevant articles with "Order"

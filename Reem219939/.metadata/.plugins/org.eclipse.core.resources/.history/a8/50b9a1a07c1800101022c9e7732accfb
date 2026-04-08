@@ -1,0 +1,80 @@
+package SQA;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.firefox.FirefoxOptions;
+import org.openqa.selenium.firefox.FirefoxProfile;
+
+public class SupportSearchInvalidTest {
+	 public static void main(String[] args) {
+	    	
+   	  System.setProperty("webdriver.gecko.driver", "C:\\Users\\ACER\\Downloads\\geckodriver-v0.36.0-win32\\geckodriver.exe");
+   	  
+   	  FirefoxOptions options = new FirefoxOptions();
+   	  options.setBinary("C:\\Program Files\\Mozilla Firefox\\firefox.exe");
+   	  
+   	  // Specify the debugger address to connect to the existing session
+   	  FirefoxProfile profile = new FirefoxProfile(new java.io.File("C:\\Users\\ACER\\AppData\\Roaming\\Mozilla\\Firefox\\Profiles\\il9atcjx.Reem"));
+   	  
+   	  // Set preferences here if necessary, e.g., enable specific extensions or set cookies
+   	  options.setProfile(profile);
+         
+        //Initialize Chrome WebDriver
+         WebDriver driver = new FirefoxDriver(options);
+
+       try {
+          
+           // Maximize browser
+           driver.manage().window().maximize();
+           
+           // Navigate to Temu Support Center
+           driver.get("https://www.temu.com/support-center.html?refer_page_name=home&refer_page_id=10005_1744486477791_uhxu57fwve&refer_page_sn=10005&_x_sessn_id=06gbrpizbq");
+
+           //Time to login & do the verification
+//           Thread.sleep(45000);
+           
+           // Locate the search input field
+           WebElement searchBox = driver.findElement(By.xpath("//input[contains(@class, 'input-1Rrsq')]"));
+
+           // Type a keyword(s)
+           searchBox.sendKeys("sfs");
+                   
+           searchBox.submit();
+           Thread.sleep(3000);  
+//           WebElement search = driver.findElement(By.className("searchIconContainer-YnPN1"));
+//           search.click();
+           
+//           String originalWindow = driver.getWindowHandle();
+//
+//        // Get all open window handles
+//        for (String windowHandle : driver.getWindowHandles()) {
+//            if (!originalWindow.contentEquals(windowHandle)) {
+//                driver.switchTo().window(windowHandle);
+//                break;
+//            }
+//        }
+        
+           // Wait for results to load 
+           Thread.sleep(5000);
+           
+           WebElement result = driver.findElement(By.cssSelector(".emptyTitle-2nCKt"));
+           String res = result.getText();
+           
+           if (res.equals("No results for \"sfs\""))
+           {
+        	   System.out.println("Expected result is displayed");
+           }
+           else {
+        	   System.out.println("Expected result is not displayed.");
+           }
+           
+       } catch (Exception e) {
+           System.out.println("Test failed: " + e.getMessage());
+       } finally {
+           // Close the browser
+           driver.quit();
+       }
+   }
+}

@@ -1,0 +1,38 @@
+package stepDefinitions;
+
+import org.openqa.selenium.*;
+import org.openqa.selenium.firefox.*;
+import io.cucumber.java.en.*;
+
+public class SupportSearchInvalidStepsDef {
+
+    WebDriver driver;
+
+    @Given("User is logged in and is in a country/region that supports this feature")
+    public void i_am_on_support_center_page_invalid() {
+        System.setProperty("webdriver.gecko.driver", "C:\\Users\\ACER\\Desktop\\geckodriver-v0.36.0-win64\\geckodriver.exe");
+        FirefoxOptions options = new FirefoxOptions();
+        FirefoxProfile profile = new FirefoxProfile(
+            new java.io.File("C:\\Users\\ACER\\AppData\\Roaming\\Mozilla\\Firefox\\Profiles\\il9atcjx.Reem")
+        );
+        options.setProfile(profile);
+        driver = new FirefoxDriver(options);
+        driver.manage().window().maximize();
+        driver.get("https://www.temu.com/support-center.html");
+    }
+
+    @When("I search for a{string}")
+    public void i_search_for_invalid_input(String keyword) {
+        WebElement searchBox = driver.findElement(By.xpath("//input[contains(@class, 'input-1Rrsq')]"));
+        searchBox.clear();
+        searchBox.sendKeys(keyword);
+        driver.findElement(By.className("searchIconContainer-YnPN1")).click();
+    }
+
+    @Then("I should see y{string}")
+    public void i_should_see_message(String expected) {
+        WebElement result = driver.findElement(By.xpath("//*[contains(text(), '" + expected + "')]"));
+        assert result.isDisplayed();
+        driver.quit();
+    }
+}
